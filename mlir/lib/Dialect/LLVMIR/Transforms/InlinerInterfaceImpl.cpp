@@ -801,6 +801,10 @@ struct LLVMInlinerInterface : public DialectInlinerInterface {
       LDBG() << "Cannot inline: function is marked no_inline";
       return false;
     }
+    if (funcOp.getStrictfp()) {
+      LDBG() << "Cannot inline: function is marked strictfp";
+      return false;
+    }
     if (funcOp.isVarArg()) {
       LDBG() << "Cannot inline: callable is variadic";
       return false;

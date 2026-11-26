@@ -179,12 +179,17 @@ llvm.func @callee_strictfp() attributes { passthrough = ["strictfp"] } {
   llvm.return
 }
 
+llvm.func @callee_strictfp_attr() attributes { strictfp } {
+  llvm.return
+}
+
 // CHECK-LABEL: llvm.func @caller
 // CHECK-NEXT: llvm.call @callee_noinline
 // CHECK-NEXT: llvm.call @callee_noduplicate
 // CHECK-NEXT: llvm.call @callee_presplitcoroutine
 // CHECK-NEXT: llvm.call @callee_returns_twice
 // CHECK-NEXT: llvm.call @callee_strictfp
+// CHECK-NEXT: llvm.call @callee_strictfp_attr
 // CHECK-NEXT: llvm.return
 llvm.func @caller() {
   llvm.call @callee_noinline() : () -> ()
@@ -192,6 +197,7 @@ llvm.func @caller() {
   llvm.call @callee_presplitcoroutine() : () -> ()
   llvm.call @callee_returns_twice() : () -> ()
   llvm.call @callee_strictfp() : () -> ()
+  llvm.call @callee_strictfp_attr() : () -> ()
   llvm.return
 }
 
